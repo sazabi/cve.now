@@ -73,7 +73,7 @@
               "description": "Rank the worst CVEs of the week",
               "prompt": "What were the worst CVEs this week?",
               "tools_triggered": "execute (leaderboard.get)",
-              "expected_behavior": "Returns the cve.now Index for the past week: CVEs ranked by a 0 to 100 score, each with its product, a headline and a link, and points to https://cve.now/rankings for the methodology."
+              "expected_behavior": "Returns the cve.now Index for the past week: CVEs ranked by a 0 to 100 score, each with its product, a headline and a link, and points to https://cve.now/rankings/methodology for the methodology."
             },
             {
               "description": "Check exact package versions",

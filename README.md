@@ -6,19 +6,21 @@ This repository is cve.now's home on GitHub: what it is, how to use it, and wher
 
 ## Feeds
 
-One endpoint, `https://cve.now/feed`, narrowed with filters that combine freely. RSS by default; add `format=atom` or `format=json`.
+One endpoint, `https://cve.now/feed`. RSS by default; add `format=atom` or `format=json`. A filter narrows the record types it applies to; [llms.txt](https://cve.now/llms.txt) lists every filter and the types each applies to.
 
 | Feed                                                                                                | URL                                                            |
 | --------------------------------------------------------------------------------------------------- | -------------------------------------------------------------- |
 | Critical: in CISA KEV, CVSS 9+ in a listed technology, or CVSS 7+ with an EPSS score of 0.1 or more | `https://cve.now/feed?filter=critical`                         |
 | New CISA Known Exploited Vulnerabilities                                                            | `https://cve.now/feed?filter=kev`                              |
+| A public exploit is known                                                                           | `https://cve.now/feed?filter=exploit`                          |
+| The newest matches of a search                                                                      | `https://cve.now/feed?q=lodash`                                |
 | Every entry                                                                                         | `https://cve.now/feed`                                         |
 | One technology                                                                                      | `https://cve.now/feed?tech=nextjs`                             |
 | One package ecosystem                                                                               | `https://cve.now/feed?ecosystem=npm`                           |
 | Combined                                                                                            | `https://cve.now/feed?filter=critical&tech=nextjs&format=json` |
 | Several values                                                                                      | `https://cve.now/feed?tech=nextjs,react&ecosystem=npm,pypi`    |
 
-`filter`, `tech` and `ecosystem` each take one value or several, as a comma list or repeated. An entry must match any listed value of a field and every field given. A feed combines at most 16 combinations of values (for example 4 technologies x 4 ecosystems). `list_feed` in the MCP server takes the same three fields as lists.
+`filter`, `tech` and `ecosystem` each take one value or several, as a comma list or repeated. An entry must match any listed value of a field and every field given. A feed combines at most 16 combinations of values (for example 4 technologies x 4 ecosystems). The MCP operation `feed.read` takes the same fields, and answers the same JSON as `format=json`.
 
 Ecosystems: `npm`, `pypi`, `go`, `maven`, `crates.io`, `packagist`, `rubygems`, `hex`, `nuget`.
 
@@ -36,9 +38,15 @@ For a short package list, build the feed URL yourself:
 https://cve.now/stack?p=npm:lodash@4.17.20,pypi:django@4.2.0
 ```
 
+## Check pull requests
+
+The cve.now GitHub App adds a check named `cve.now` to each pull request on the repositories you choose. It fails when the pull request adds a dependency with a known high or critical vulnerability, or one on the CISA KEV list, in a package your code ships. It checks only what the pull request adds, so vulnerabilities already on your target branch never fail it. It is free and needs no workflow file or token.
+
+Sign in at [cve.now/sign-in](https://cve.now/sign-in), open a project, connect GitHub and add the repository. [cve.now/pr-check](https://cve.now/pr-check) has the steps, what the App can see, how to ignore a finding and how to make the check required.
+
 ## MCP server
 
-A remote Streamable HTTP MCP server at `https://mcp.cve.now/mcp`, no authentication. Two tools that never change: `search` finds an operation and `execute` runs it. Operations: `cve.get`, `feed.read`, `stack.check`, `entities.search`, `leaderboard.get`, `feedback.send` and the `.get` and `.list` of every entity type (cve, early-warning, breach, vendor, package, tech). `entities.search` takes a query (`q`) and structured parameters (`severity`, `kev`, `exploited`, `tech`, `ecosystem`, `vendor`, `package`, `published`, `type`), says why each result matched, and suggests broader queries when nothing matches. The old tools (`get_vulnerability`, `list_feed`, `check_stack` and the rest) are deprecated since 2026-11-11 and still answer.
+A remote Streamable HTTP MCP server at `https://mcp.cve.now/mcp`, no authentication. Two tools that never change: `search` finds an operation and `execute` runs it. Operations: `entities.search`, `entities.get`, `entities.list`, `feed.read`, `rankings.list`, `rankings.get`, `feedback.send`, `stack.check` and `views.list`. `entities.get` reads one entity of any type (a CVE, an advisory, an early warning, a vendor, a package) by id, and `entities.list` lists a type with its own filters. `entities.search` takes a query (`q`) and structured parameters (`severity`, `kev`, `exploited`, `tech`, `ecosystem`, `vendor`, `package`, `published`, `type`), says why each result matched, and suggests broader queries when nothing matches. `rankings.get` with id `cves` is the cve.now Index. The per-type operations (`cve.get`, `cve.list` and the rest) and `leaderboard.get` still run but are no longer listed; the old tools (`get_vulnerability`, `list_feed`, `check_stack` and the rest) are deprecated since 2026-11-11 and still answer.
 
 **Claude Code**
 
@@ -89,20 +97,28 @@ To have your agent check dependencies on its own, add this to your project's `AG
 Use the cve.now MCP server (https://mcp.cve.now/mcp, no API key) for vulnerability checks:
 
 - Before adding or upgrading a dependency, and when asked whether this project is affected by a CVE, run the `stack.check` operation with the lockfile's contents (or the packages and exact versions).
-- For any CVE, GHSA or OSV id, run `cve.get` to see whether it is in CISA KEV, whether its EPSS score has reached 10% (and when), and the fixed versions.
+- For any CVE, GHSA or OSV id, run `entities.get` to see whether it is in CISA KEV, whether its EPSS score has reached 10% (and when), and the fixed versions.
 - No matches means cve.now found none, not that the packages are safe.
 ```
 
 ## API
 
-| Endpoint                              | Returns                                                                                                        |
-| ------------------------------------- | -------------------------------------------------------------------------------------------------------------- |
-| `https://cve.now/<id>`                | Page for a CVE, GHSA or OSV id                                                                                 |
-| `https://cve.now/api/v1/entries/<id>` | The same entry as JSON; a recently synced entry can redirect to a static copy, so follow redirects (`curl -L`) |
-| `https://cve.now/api/v1/entries`      | All published entries, newest first, paginated with `next_cursor`                                              |
-| `https://cve.now/api/v1/search`       | Search by `q` and the MCP `search` parameters, with match reasons, facet counts and broader queries (llms.txt) |
-| `https://cve.now/api/v1/status`       | Source polling health and catalog coverage                                                                     |
-| `https://cve.now/llms.txt`            | A plain-text guide for LLMs and agents                                                                         |
+| Endpoint                                | Returns                                                                                                      |
+| --------------------------------------- | ------------------------------------------------------------------------------------------------------------ |
+| `https://cve.now/<id>`                  | Page for a CVE, GHSA or OSV id                                                                               |
+| `https://cve.now/api/v1/cves/<id>`      | The same entry as JSON                                                                                       |
+| `https://cve.now/api/v1/<type>`         | One page of a type (`cves`, `advisories`, `early-warnings`, `vendors`, ...) with its filters and `sort`      |
+| `https://cve.now/api/v1/entries?since=` | What changed since a time, for polling; `ids=` follows a watchlist                                           |
+| `https://cve.now/api/v1/search`         | Search by `q` and the `entities.search` parameters, with match reasons; facet counts only with `facets=true` |
+| `https://cve.now/api/v1/rankings/<id>`  | A ranking's rows; `https://cve.now/api/v1/rankings` lists them (`cves` is the cve.now Index)                 |
+| `https://cve.now/api/v1/views`          | The saved views (KEV, EPSS, critical, exploits) and the list route each one reads                            |
+| `https://cve.now/api/v1/check`          | `POST` exact package versions, a lockfile, or an uploaded `stack_id`                                         |
+| `https://cve.now/api/v1/status`         | Source polling health and catalog coverage                                                                   |
+| `https://cve.now/openapi.json`          | OpenAPI 3.1 for every route, with its parameters, answers and error codes                                    |
+| `https://cve.now/agents`                | The developer guide: REST, MCP, feeds, errors, limits and polling                                            |
+| `https://cve.now/llms.txt`              | A plain-text guide for LLMs and agents                                                                       |
+
+Every refusal is JSON with a stable `code`; [/agents#errors](https://cve.now/agents#errors) lists them.
 
 `/feed` and `/api/v1/*` send `Access-Control-Allow-Origin: *`.
 
@@ -122,11 +138,17 @@ For an error in an upstream record (for example a wrong CVE description), we'll 
 
 This repository doesn't accept pull requests: its files are synced from Sazabi's private monorepo, so a direct change would be overwritten. Open an issue instead.
 
+## OpenAPI
+
+The [OpenAPI 3.1 specification](openapi/openapi.json) mirrors the [production specification](https://cve.now/openapi.json). Use the live URL for the current contract or pin this file to a Git commit for reproducible client generation. The `info.version` is derived from the specification contents: it changes when the published contract changes, not on every deploy. Use the file's Git history to review changes.
+
+Report API and specification problems in [GitHub Issues](https://github.com/sazabi/cve.now/issues/new/choose). The specification is licensed under [Apache 2.0](LICENSE); that does not change the [licensing or commercial terms for the data](https://cve.now/about).
+
 ## Sources and licensing
 
 Data: the [CVE List](https://www.cve.org), the [GitHub Advisory Database](https://github.com/advisories), [OSV](https://osv.dev), the [NVD](https://nvd.nist.gov), [ENISA EUVD](https://euvd.enisa.europa.eu), the [CISA KEV catalog](https://www.cisa.gov/known-exploited-vulnerabilities-catalog), [FIRST EPSS](https://www.first.org/epss/) and [Exploit-DB](https://www.exploit-db.com). Each entry links to its sources.
 
-Entry summaries are written by a model and labeled as such; they're published under [CC-BY 4.0](https://creativecommons.org/licenses/by/4.0/). Upstream data keeps its own license and attribution.
+cve.now-created content first published on or after the effective date in the [Commercial Terms](https://cve.now/commercial) is licensed under [CC BY-NC 4.0](https://creativecommons.org/licenses/by-nc/4.0/). Content published earlier stays under irrevocable [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Upstream data keeps its own license and attribution. Personal, research, non-commercial, and internal security use are free with credit. Commercial use of the newly licensed content needs a paid [commercial plan](https://cve.now/pricing) and agreement.
 
 This product uses data from the NVD API but is not endorsed or certified by the NVD.
 

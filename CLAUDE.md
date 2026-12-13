@@ -4,7 +4,7 @@ The GitHub home of [cve.now](https://cve.now), a free, public vulnerability feed
 
 ## About
 
-This repository mirrors files from the private Sazabi monorepo (`apps/cve-now/public-repo/`). They sync here on every merge to `main`; there are no releases. Do not commit directly or open pull requests: direct changes are overwritten on the next sync. Edit the files in the monorepo instead.
+This repository mirrors files maintained in Sazabi's private monorepo. A maintainer publishes them here by hand, so this copy can trail the running service. It has no releases or tags. Do not commit directly or open pull requests: direct changes are overwritten on the next sync.
 
 ## Issues & support
 
