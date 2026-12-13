@@ -1,6 +1,6 @@
 # cve.now
 
-**A free, public vulnerability feed.** [cve.now](https://cve.now) merges the CVE List, the GitHub Advisory Database, OSV, NVD, ENISA's European Vulnerability Database (EUVD), CISA's Known Exploited Vulnerabilities catalog (KEV), FIRST EPSS scores and Exploit-DB into one deduplicated entry per vulnerability, and publishes it as RSS, Atom, JSON Feed, a JSON API and an MCP server. No account, no API key.
+**A free, public vulnerability feed.** [cve.now](https://cve.now) merges the CVE List, the GitHub Advisory Database, OSV, NVD, ENISA's European Vulnerability Database (EUVD), CISA's Known Exploited Vulnerabilities catalog (KEV), FIRST EPSS scores and Exploit-DB into one deduplicated entry per vulnerability, and publishes it as RSS, Atom, JSON Feed, a JSON API and an MCP server. Public reads need no account or API key. A free API key raises request limits; [plans and pricing](https://cve.now/pricing) covers paid access.
 
 This repository is cve.now's home on GitHub: what it is, how to use it, and where to report problems. The service is built and run by [Sazabi](https://www.sazabi.com/?utm_source=cve-now&utm_medium=github&utm_content=readme-intro); its source code is not public.
 
@@ -14,7 +14,7 @@ One endpoint, `https://cve.now/feed`. RSS by default; add `format=atom` or `form
 | New CISA Known Exploited Vulnerabilities                                                            | `https://cve.now/feed?filter=kev`                              |
 | A public exploit is known                                                                           | `https://cve.now/feed?filter=exploit`                          |
 | The newest matches of a search                                                                      | `https://cve.now/feed?q=lodash`                                |
-| Every entry                                                                                         | `https://cve.now/feed`                                         |
+| Default feed                                                                                         | `https://cve.now/feed`                                         |
 | One technology                                                                                      | `https://cve.now/feed?tech=nextjs`                             |
 | One package ecosystem                                                                               | `https://cve.now/feed?ecosystem=npm`                           |
 | Combined                                                                                            | `https://cve.now/feed?filter=critical&tech=nextjs&format=json` |
@@ -24,7 +24,7 @@ One endpoint, `https://cve.now/feed`. RSS by default; add `format=atom` or `form
 
 Ecosystems: `npm`, `pypi`, `go`, `maven`, `crates.io`, `packagist`, `rubygems`, `hex`, `nuget`.
 
-Technologies: `nextjs`, `react`, `node`, `express`, `django`, `flask`, `rails`, `spring`, `log4j`, `kubernetes`, `docker`, `nginx`, `apache-httpd`, `openssl`, `postgresql`, `mysql`, `redis`, `microsoft-sql-server`, `oracle-database`, `mariadb`, `ibm-db2`, `mongodb`, `sap-ase`, `php`, `wordpress`, `jenkins`, `gitlab`, `fortinet`, `citrix`, `ivanti`, `cisco-ios`, `palo-alto-panos`, `vmware`, `microsoft-exchange`, `chrome`, `linux-kernel`. Missing one? [Request it](https://github.com/sazabi/cve.now/issues/new?template=technology-request.yml).
+Use [the technology directory](https://cve.now/tech) for current technology slugs. Missing one? [Request it](https://github.com/sazabi/cve.now/issues/new?template=technology-request.yml).
 
 In Slack, run `/feed subscribe https://cve.now/feed?filter=critical` in any channel.
 
@@ -46,7 +46,7 @@ Sign in at [cve.now/sign-in](https://cve.now/sign-in), open a project, connect G
 
 ## MCP server
 
-A remote Streamable HTTP MCP server at `https://mcp.cve.now/mcp`, no authentication. Two tools that never change: `search` finds an operation and `execute` runs it. Operations: `entities.search`, `entities.get`, `entities.list`, `feed.read`, `rankings.list`, `rankings.get`, `feedback.send`, `stack.check` and `views.list`. `entities.get` reads one entity of any type (a CVE, an advisory, an early warning, a vendor, a package) by id, and `entities.list` lists a type with its own filters. `entities.search` takes a query (`q`) and structured parameters (`severity`, `kev`, `exploited`, `tech`, `ecosystem`, `vendor`, `package`, `published`, `type`), says why each result matched, and suggests broader queries when nothing matches. `rankings.get` with id `cves` is the cve.now Index. The per-type operations (`cve.get`, `cve.list` and the rest) and `leaderboard.get` still run but are no longer listed; the old tools (`get_vulnerability`, `list_feed`, `check_stack` and the rest) are deprecated since 2026-11-11 and still answer.
+A remote Streamable HTTP MCP server at `https://mcp.cve.now/mcp`. Public operations work anonymously; see [API keys](https://cve.now/agents#keys) for higher limits and [MCP setup](https://cve.now/mcp/setup) for client instructions. Two tools that never change: `search` finds an operation and `execute` runs it. Operations: `entities.search`, `entities.get`, `entities.list`, `feed.read`, `rankings.list`, `rankings.get`, `feedback.send`, `stack.check` and `views.list`. `entities.get` reads one entity of any type (a CVE, an advisory, an early warning, a vendor, a package) by id, and `entities.list` lists a type with its own filters. `entities.search` takes a query (`q`) and structured parameters (`severity`, `kev`, `exploited`, `tech`, `ecosystem`, `vendor`, `package`, `published`, `type`), says why each result matched, and suggests broader queries when nothing matches. `rankings.get` with id `cves` is the cve.now Index. The per-type operations (`cve.get`, `cve.list` and the rest) and `leaderboard.get` still run but are no longer listed; the old tools (`get_vulnerability`, `list_feed`, `check_stack` and the rest) are deprecated since 2026-11-11 and still answer.
 
 **Claude Code**
 
@@ -106,7 +106,7 @@ Use the cve.now MCP server (https://mcp.cve.now/mcp, no API key) for vulnerabili
 | Endpoint                                | Returns                                                                                                      |
 | --------------------------------------- | ------------------------------------------------------------------------------------------------------------ |
 | `https://cve.now/<id>`                  | Page for a CVE, GHSA or OSV id                                                                               |
-| `https://cve.now/api/v1/cves/<id>`      | The same entry as JSON                                                                                       |
+| `https://cve.now/api/v1/entries/<id>`   | The same entry as JSON                                                                                       |
 | `https://cve.now/api/v1/<type>`         | One page of a type (`cves`, `advisories`, `early-warnings`, `vendors`, ...) with its filters and `sort`      |
 | `https://cve.now/api/v1/entries?since=` | What changed since a time, for polling; `ids=` follows a watchlist                                           |
 | `https://cve.now/api/v1/search`         | Search by `q` and the `entities.search` parameters, with match reasons; facet counts only with `facets=true` |
@@ -121,6 +121,8 @@ Use the cve.now MCP server (https://mcp.cve.now/mcp, no API key) for vulnerabili
 Every refusal is JSON with a stable `code`; [/agents#errors](https://cve.now/agents#errors) lists them.
 
 `/feed` and `/api/v1/*` send `Access-Control-Allow-Origin: *`.
+
+Anonymous limits are per IP address; API-key limits are per organization. Create a free key in [Settings](https://cve.now/settings). See the [current limits](https://cve.now/agents#limits) and [API changelog](https://cve.now/changelog).
 
 ## Issues
 
@@ -142,17 +144,17 @@ This repository doesn't accept pull requests: its files are synced from Sazabi's
 
 The [OpenAPI 3.1 specification](openapi/openapi.json) mirrors the [production specification](https://cve.now/openapi.json). Use the live URL for the current contract or pin this file to a Git commit for reproducible client generation. The `info.version` is derived from the specification contents: it changes when the published contract changes, not on every deploy. Use the file's Git history to review changes.
 
-Report API and specification problems in [GitHub Issues](https://github.com/sazabi/cve.now/issues/new/choose). The specification is licensed under [Apache 2.0](LICENSE); that does not change the [licensing or commercial terms for the data](https://cve.now/about).
+Report API and specification problems in [GitHub Issues](https://github.com/sazabi/cve.now/issues/new/choose). The specification is licensed under [Apache 2.0](LICENSE); that does not change the [licensing or commercial terms for the data](https://cve.now/commercial).
 
 ## Sources and licensing
 
 Data: the [CVE List](https://www.cve.org), the [GitHub Advisory Database](https://github.com/advisories), [OSV](https://osv.dev), the [NVD](https://nvd.nist.gov), [ENISA EUVD](https://euvd.enisa.europa.eu), the [CISA KEV catalog](https://www.cisa.gov/known-exploited-vulnerabilities-catalog), [FIRST EPSS](https://www.first.org/epss/) and [Exploit-DB](https://www.exploit-db.com). Each entry links to its sources.
 
-cve.now-created content first published on or after the effective date in the [Commercial Terms](https://cve.now/commercial) is licensed under [CC BY-NC 4.0](https://creativecommons.org/licenses/by-nc/4.0/). Content published earlier stays under irrevocable [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Upstream data keeps its own license and attribution. Personal, research, non-commercial, and internal security use are free with credit. Commercial use of the newly licensed content needs a paid [commercial plan](https://cve.now/pricing) and agreement.
+cve.now-created content first published on or after December 11, 2026 is licensed under [CC BY-NC 4.0](https://creativecommons.org/licenses/by-nc/4.0/). Earlier content stays under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Upstream data keeps its own license. Personal, research, non-commercial, and internal security team use are free with credit. Using cve.now content in a product or service you sell, reselling it, or redistributing it commercially requires a paid plan and agreement, unless an existing license already gives you those rights. See [Commercial Terms](https://cve.now/commercial) and [plans and pricing](https://cve.now/pricing).
 
 This product uses data from the NVD API but is not endorsed or certified by the NVD.
 
-The text in this repository is licensed under [Apache 2.0](LICENSE).
+The documentation, plugin files, and OpenAPI specification in this repository are licensed under [Apache 2.0](LICENSE).
 
 ---
 

@@ -1,6 +1,6 @@
 # cve.now plugin
 
-Connects an agent to the [cve.now](https://cve.now) MCP server at `https://mcp.cve.now/mcp`. The server is free and needs no account, API key or configuration.
+Connects an agent to the [cve.now](https://cve.now) MCP server at `https://mcp.cve.now/mcp`. Public reads work without an account or API key. An optional [free API key](https://cve.now/agents#keys) raises request limits. See [Commercial Terms](https://cve.now/commercial) for data reuse.
 
 This folder is an [Agent Plugins](https://agent-plugins.org) package: `plugin.json` is the manifest, `mcp.json` declares the server, and `assets/` holds the logo. Cursor loads it through `.cursor-plugin/marketplace.json` at the repository root, and the same folder, zipped, is the ChatGPT plugin package.
 
