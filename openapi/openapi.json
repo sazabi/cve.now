@@ -11,7 +11,7 @@
       "identifier": "Apache-2.0"
     },
     "termsOfService": "https://cve.now/commercial",
-    "version": "sha256-ce6845ad727502eb2261cc744584c4a6affb3807c6e32855ad9f76c623e7684a"
+    "version": "sha256-3c2c9e8e04be55b7fe83e92019aea8c7087088d5868d962a2f1ecf87221cd14e"
   },
   "servers": [
     {
@@ -377,7 +377,7 @@
                         "items": {
                           "type": "array",
                           "items": {
-                            "oneOf": [
+                            "anyOf": [
                               {
                                 "type": "object",
                                 "description": "An entry: its list row, with updatedAt",
@@ -482,7 +482,7 @@
                         "items": {
                           "type": "array",
                           "items": {
-                            "oneOf": [
+                            "anyOf": [
                               {
                                 "type": "object",
                                 "description": "An entry: its list row, with updatedAt",
@@ -563,6 +563,47 @@
                       "additionalProperties": false
                     }
                   ]
+                },
+                "example": {
+                  "items": [
+                    {
+                      "type": "cve",
+                      "kind": "vulnerability",
+                      "url": "https://cve.now/CVE-2026-118854",
+                      "id": "CVE-2026-118854",
+                      "title": "Dell Inventory Collector Client out-of-bounds write enables code execution in local agent",
+                      "firstSeenAt": "2026-12-14T16:11:00.219Z",
+                      "publishedAt": "2026-12-14T16:05:39.438Z",
+                      "cvss": 6.7,
+                      "statedSeverity": null,
+                      "kev": false,
+                      "product": "Dell Inventory Collector Client",
+                      "modifiedAt": "2026-12-14T16:05:39.438Z",
+                      "fix": [
+                        "15.0.3"
+                      ]
+                    }
+                  ],
+                  "entries": [
+                    {
+                      "type": "cve",
+                      "kind": "vulnerability",
+                      "url": "https://cve.now/CVE-2026-118854",
+                      "id": "CVE-2026-118854",
+                      "title": "Dell Inventory Collector Client out-of-bounds write enables code execution in local agent",
+                      "firstSeenAt": "2026-12-14T16:11:00.219Z",
+                      "publishedAt": "2026-12-14T16:05:39.438Z",
+                      "cvss": 6.7,
+                      "statedSeverity": null,
+                      "kev": false,
+                      "product": "Dell Inventory Collector Client",
+                      "modifiedAt": "2026-12-14T16:05:39.438Z",
+                      "fix": [
+                        "15.0.3"
+                      ]
+                    }
+                  ],
+                  "next_cursor": "WyIyMDI2LTEyLTE0VDE2OjA1OjM5LjQzOFoiLCJDVkUtMjAyNi0xMTg4NTQiXQ"
                 }
               }
             }
@@ -1659,7 +1700,7 @@
                         "properties": {
                           "slug": {
                             "type": "string",
-                            "description": "The group's slug, as in /api/v1/ransomware-groups/<slug>"
+                            "description": "The group's slug, its id"
                           },
                           "name": {
                             "type": "string",
@@ -1795,6 +1836,294 @@
                     "id"
                   ],
                   "additionalProperties": true
+                },
+                "example": {
+                  "type": "cve",
+                  "kind": "vulnerability",
+                  "url": "https://cve.now/CVE-2021-44228",
+                  "id": "CVE-2021-44228",
+                  "feedId": "CVE-2021-44228",
+                  "aliases": [],
+                  "status": "published",
+                  "supersededBy": [],
+                  "title": "Log4j remote code execution via JNDI lookups",
+                  "summary": {
+                    "text": "Apache Log4j2 can let an attacker run arbitrary code loaded from an LDAP server, reached remotely without logging in by controlling log messages or their par...",
+                    "model": "anthropic/claude-sonnet-5.5",
+                    "promptVersion": "v3",
+                    "generatedAt": "2026-12-06T20:01:13.380Z",
+                    "basis": {
+                      "writeUps": [
+                        "http://www.openwall.com/lists/oss-security/2021/12/10/1"
+                      ],
+                      "kev": true,
+                      "ssvc": "active/yes/total",
+                      "epssReached": true,
+                      "exploits": 12,
+                      "record": "3d9335051e26798c",
+                      "facts": "c1ff22630505ff88",
+                      "context": "9e2317d9a9c7e0a3"
+                    },
+                    "causes": [
+                      "context"
+                    ]
+                  },
+                  "originalDescription": "Apache Log4j2 2.0-beta9 through 2.15.0 (excluding security releases 2.12.2, 2.12.3, and 2.3.1) JNDI features used in configuration, log messages, and paramet...",
+                  "severity": {
+                    "cvss": 10,
+                    "vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:C/C:H/I:H/A:H",
+                    "source": "cisa-adp"
+                  },
+                  "statedSeverity": null,
+                  "exploitation": {
+                    "kev": {
+                      "dateAdded": "2021-12-10",
+                      "dueDate": "2021-12-24",
+                      "requiredAction": "For all affected software assets for which updates exist, the only acceptable remediation actions are: 1) Apply updates; OR 2) remove affected assets from ag..."
+                    },
+                    "epssReached": {
+                      "date": "2026-10-22"
+                    },
+                    "exploitDb": {
+                      "ids": [
+                        "50592"
+                      ],
+                      "publishedAt": "2021-12-14"
+                    },
+                    "metasploit": {
+                      "modules": [
+                        "modules/auxiliary/scanner/http/log4shell_scanner.rb"
+                      ]
+                    },
+                    "nuclei": {
+                      "templates": [
+                        "http/cves/2021/CVE-2021-44228.yaml"
+                      ]
+                    },
+                    "githubPoc": {
+                      "repos": [
+                        "0xDexter0us/Log4J-Scanner"
+                      ],
+                      "exploits": [
+                        "Morgenlicht1210/log4j2-cve-2021-44228-poc"
+                      ],
+                      "exploitsSeen": {
+                        "Morgenlicht1210/log4j2-cve-2021-44228-poc": "2026-11-19T20:05:34.406Z",
+                        "Sardrji/HTB-Threat-Hunting-DNS": "2026-12-06T20:01:13.380Z",
+                        "ShyVictor/minecraft-rce-lab": "2026-11-02T01:54:34.284Z",
+                        "johnyProDev/CVE-2021-44228-PoC": "2026-11-18T14:22:34.626Z"
+                      }
+                    }
+                  },
+                  "affected": [
+                    {
+                      "vendor": "Apache Software Foundation",
+                      "product": "Apache Log4j2",
+                      "ranges": [
+                        {
+                          "introduced": "2.0-beta9",
+                          "fixed": "2.3.1"
+                        }
+                      ]
+                    }
+                  ],
+                  "related": [],
+                  "bundles": [],
+                  "earlyWarning": [],
+                  "references": [
+                    {
+                      "url": "https://logging.apache.org/log4j/2.x/security.html",
+                      "type": "other",
+                      "role": "vendor"
+                    }
+                  ],
+                  "sources": [
+                    {
+                      "name": "cvelistV5",
+                      "url": "https://www.cve.org/CVERecord?id=CVE-2021-44228",
+                      "firstSeenAt": "2026-10-22T21:34:58.164Z",
+                      "license": "CVE Terms of Use"
+                    }
+                  ],
+                  "firstSeenAt": "2026-10-22T21:34:58.164Z",
+                  "publishedAt": "2021-12-10T00:00:00.000Z",
+                  "modifiedAt": "2025-10-21T23:25:23.121Z",
+                  "context": {
+                    "sentence": "Affects Apache Log4j2 from 2.0-beta9 before 2.15.0 when an attacker controls log messages and message lookup substitution is enabled. Fixed in 2.3.1, 2.12.2 ...",
+                    "conditions": [
+                      {
+                        "text": "Attacker can control log messages or log message parameters, and message lookup substitution is enabled",
+                        "quote": "An attacker who can control log messages or log message parameters can execute arbitrary code loaded from LDAP servers when message lookup substitution is en...",
+                        "sourceUrl": "https://lists.debian.org/debian-security-announce/2021/msg00206.html"
+                      }
+                    ],
+                    "attacker": {
+                      "access": "network",
+                      "login": "none",
+                      "userAction": false,
+                      "nonDefaultSetup": null
+                    },
+                    "impact": {
+                      "text": "An attacker can execute arbitrary code loaded from LDAP servers.",
+                      "quote": "An attacker who can control log messages or log message parameters can execute arbitrary code loaded from LDAP servers",
+                      "sourceUrl": "https://lists.debian.org/debian-security-announce/2021/msg00206.html"
+                    },
+                    "fix": {
+                      "versions": [],
+                      "patches": [],
+                      "workaround": null,
+                      "partial": false,
+                      "quote": "su -c 'dnf upgrade log4j'",
+                      "sourceUrl": "https://lists.fedoraproject.org/archives/list/package-announce%40lists.fedoraproject.org/message/VU57UJDCFIASIO35GC55JMKSRXJMCDFM/"
+                    },
+                    "vendorSeverity": null,
+                    "conflicts": [],
+                    "faq": [
+                      {
+                        "key": "meaning",
+                        "answer": "Log4j2's JNDI features do not protect against attacker-controlled LDAP and other JNDI endpoints. An attacker who can control log messages or their parameters...",
+                        "sources": [
+                          "https://lists.debian.org/debian-security-announce/2021/msg00206.html"
+                        ]
+                      }
+                    ],
+                    "audience": {
+                      "who": "Teams running Java apps using Apache Log4j2 (log4j-core) earlier than 2.15.0, incl. Debian buster/bullseye, Fedora 35 packages and affected Cisco products, w...",
+                      "notFixedBy": null,
+                      "quote": "affecting all Log4j2 versions earlier than 2.15.0",
+                      "sourceUrl": "https://sec.cloudapps.cisco.com/security/center/content/CiscoSecurityAdvisory/cisco-sa-apache-log4j-qRuKNEbd"
+                    },
+                    "model": "anthropic/claude-sonnet-5.5",
+                    "promptVersion": "v4",
+                    "inputsHash": "9e2317d9a9c7e0a3",
+                    "generatedAt": "2026-12-06T20:01:50.600Z"
+                  },
+                  "ssvc": {
+                    "exploitation": "active",
+                    "automatable": "yes",
+                    "technicalImpact": "total",
+                    "timestamp": "2025-02-04T14:25:34.416117Z",
+                    "version": "2.0.3",
+                    "source": "CISA-ADP"
+                  },
+                  "product": {
+                    "key": "apache-software-foundation/apache-log4j2",
+                    "full": "Apache Log4j2",
+                    "short": "Apache Log4j2",
+                    "version": "v4@2026-11-18T14:16:34.606Z"
+                  },
+                  "copy": {
+                    "headline": {
+                      "full": "remote code execution via JNDI lookups",
+                      "short": "code execution via JNDI lookups"
+                    },
+                    "sentence": "An unauthenticated attacker can make the server run code from a malicious LDAP server by controlling log messages.",
+                    "model": "anthropic/claude-haiku-5.5",
+                    "promptVersion": "v3",
+                    "generatedAt": "2026-11-18T14:22:34.626Z",
+                    "basis": "46834b8ad75ac80b"
+                  },
+                  "checkedAt": "2026-12-06T20:01:13.380Z",
+                  "scores": [
+                    {
+                      "cvss": 10,
+                      "vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:C/C:H/I:H/A:H",
+                      "source": "cisa-adp"
+                    }
+                  ],
+                  "recordNotes": [],
+                  "assigner": "apache",
+                  "cwe": [
+                    "CWE-502"
+                  ],
+                  "advisories": [
+                    "GHSA-JFH8-C2JP-5V3Q"
+                  ],
+                  "sourceTitle": "Apache Log4j2 JNDI features do not protect against attacker controlled LDAP and other JNDI related endpoints",
+                  "titleTags": [
+                    {
+                      "kind": "weakness",
+                      "value": "unsafe deserialization"
+                    }
+                  ],
+                  "titleRule": "v2:copy+product",
+                  "exposure": "Actively exploited",
+                  "fixedIn": [
+                    "2.3.1"
+                  ],
+                  "fixedInByProduct": [
+                    {
+                      "product": "Apache Log4j2",
+                      "versions": [
+                        "2.3.1"
+                      ]
+                    }
+                  ],
+                  "agentPrompt": "Check whether my systems are affected by CVE-2021-44228 (Apache Log4j2 JNDI features do not protect against attacker controlled LDAP and other JNDI related e...",
+                  "critical": {
+                    "value": true,
+                    "reasons": [
+                      "kev"
+                    ]
+                  },
+                  "vendors": [
+                    {
+                      "slug": "apache",
+                      "name": "Apache Software Foundation"
+                    }
+                  ],
+                  "products": [
+                    {
+                      "slug": "apache-log4j2",
+                      "vendor": "apache",
+                      "name": "Apache Log4j2"
+                    }
+                  ],
+                  "packages": [
+                    {
+                      "ecosystem": "Maven",
+                      "name": "org.apache.logging.log4j:log4j-core"
+                    }
+                  ],
+                  "tech": [
+                    {
+                      "slug": "log4j",
+                      "rule": "package"
+                    }
+                  ],
+                  "attention": {
+                    "status": "reference",
+                    "label": "Reference",
+                    "reason": "No open trigger.",
+                    "until": null,
+                    "lastChecked": "2026-12-06T20:01:13.380Z",
+                    "rules": 1
+                  },
+                  "fixStatus": {
+                    "packages": [
+                      {
+                        "ecosystem": "maven",
+                        "package": "org.apache.logging.log4j:log4j-core",
+                        "status": "fixed",
+                        "source": "ranges",
+                        "fixed": [
+                          {
+                            "version": "2.3.1",
+                            "publishedAt": "2021-12-21T04:43:32Z",
+                            "daysFromDisclosure": 11
+                          }
+                        ],
+                        "unreleased": [],
+                        "latest": {
+                          "version": "2.26.1",
+                          "publishedAt": "2026-06-29T07:44:25Z",
+                          "affected": false
+                        },
+                        "asOf": "2026-12-10T08:58:00.902Z"
+                      }
+                    ],
+                    "noFix": true
+                  }
                 }
               }
             }
@@ -2394,7 +2723,7 @@
                         "items": {
                           "type": "array",
                           "items": {
-                            "oneOf": [
+                            "anyOf": [
                               {
                                 "type": "object",
                                 "description": "An entry: its list row, with updatedAt",
@@ -2499,7 +2828,7 @@
                         "items": {
                           "type": "array",
                           "items": {
-                            "oneOf": [
+                            "anyOf": [
                               {
                                 "type": "object",
                                 "description": "An entry: its list row, with updatedAt",
@@ -7136,7 +7465,7 @@
             "schema": {
               "type": "integer",
               "minimum": 1,
-              "maximum": 100,
+              "maximum": 200,
               "default": 20
             }
           },
@@ -7549,6 +7878,76 @@
                     }
                   },
                   "additionalProperties": true
+                },
+                "example": {
+                  "query": "lodash",
+                  "items": [
+                    {
+                      "type": "package",
+                      "kind": null,
+                      "id": "npm/lodash",
+                      "url": "https://cve.now/packages/npm/lodash",
+                      "title": "lodash",
+                      "ecosystem": "npm",
+                      "entries": 20,
+                      "advisoryState": "has_advisories",
+                      "match": {
+                        "name": "lodash",
+                        "kind": "exact"
+                      }
+                    }
+                  ],
+                  "total": 116,
+                  "next_cursor": "1",
+                  "resolved": {
+                    "text": [
+                      "lodash"
+                    ],
+                    "keys": {},
+                    "words": [
+                      {
+                        "word": "lodash",
+                        "outcome": "exact",
+                        "source": "name",
+                        "as": []
+                      }
+                    ]
+                  },
+                  "problems": [],
+                  "entries": [
+                    {
+                      "id": "CVE-2026-4800",
+                      "kind": "vulnerability",
+                      "type": "cve",
+                      "title": "lodash vulnerable to Code Injection via `_.template` imports key names",
+                      "summary": "The fix for CVE-2021-23337 added validation for the variable option in _.template but did not apply the same validation to options.imports key names, and bot...",
+                      "url": "https://cve.now/CVE-2026-4800",
+                      "cvss": 8.1,
+                      "severity": "high",
+                      "kev": false,
+                      "exploit": true,
+                      "status": "attention",
+                      "attention": {
+                        "reason": "First public exploit on GitHub Dec 5",
+                        "last_checked": "2026-12-07T09:11:13.339Z"
+                      },
+                      "confidence": null,
+                      "category": null,
+                      "published": "2026-03-31T19:25:55.987Z",
+                      "modified": "2026-10-15T06:39:20.655Z",
+                      "match": {
+                        "text": [
+                          {
+                            "term": "lodash",
+                            "fields": [
+                              "title"
+                            ]
+                          }
+                        ],
+                        "filters": []
+                      }
+                    }
+                  ]
                 }
               }
             }
@@ -8685,11 +9084,11 @@
             "name": "limit",
             "in": "query",
             "required": false,
-            "description": "Rows to return, 1 to 100 (default 25).",
+            "description": "Rows to return, 1 to 200 (default 25).",
             "schema": {
               "type": "integer",
               "minimum": 1,
-              "maximum": 100,
+              "maximum": 200,
               "default": 25
             }
           },
@@ -9002,11 +9401,11 @@
             "name": "limit",
             "in": "query",
             "required": false,
-            "description": "Rows to return, 1 to 100 (default 25).",
+            "description": "Rows to return, 1 to 200 (default 25).",
             "schema": {
               "type": "integer",
               "minimum": 1,
-              "maximum": 100,
+              "maximum": 200,
               "default": 25
             }
           },
@@ -9317,11 +9716,11 @@
             "name": "limit",
             "in": "query",
             "required": false,
-            "description": "Rows to return, 1 to 100 (default 25).",
+            "description": "Rows to return, 1 to 200 (default 25).",
             "schema": {
               "type": "integer",
               "minimum": 1,
-              "maximum": 100,
+              "maximum": 200,
               "default": 25
             }
           },
@@ -9634,11 +10033,11 @@
             "name": "limit",
             "in": "query",
             "required": false,
-            "description": "Rows to return, 1 to 100 (default 25).",
+            "description": "Rows to return, 1 to 200 (default 25).",
             "schema": {
               "type": "integer",
               "minimum": 1,
-              "maximum": 100,
+              "maximum": 200,
               "default": 25
             }
           }
@@ -9909,11 +10308,11 @@
             "name": "limit",
             "in": "query",
             "required": false,
-            "description": "Rows to return, 1 to 100 (default 25).",
+            "description": "Rows to return, 1 to 200 (default 25).",
             "schema": {
               "type": "integer",
               "minimum": 1,
-              "maximum": 100,
+              "maximum": 200,
               "default": 25
             }
           }
@@ -10184,11 +10583,11 @@
             "name": "limit",
             "in": "query",
             "required": false,
-            "description": "Rows to return, 1 to 100 (default 25).",
+            "description": "Rows to return, 1 to 200 (default 25).",
             "schema": {
               "type": "integer",
               "minimum": 1,
-              "maximum": 100,
+              "maximum": 200,
               "default": 25
             }
           }
@@ -10459,11 +10858,11 @@
             "name": "limit",
             "in": "query",
             "required": false,
-            "description": "Rows to return, 1 to 100 (default 25).",
+            "description": "Rows to return, 1 to 200 (default 25).",
             "schema": {
               "type": "integer",
               "minimum": 1,
-              "maximum": 100,
+              "maximum": 200,
               "default": 25
             }
           },
@@ -10824,7 +11223,7 @@
             "schema": {
               "type": "integer",
               "minimum": 1,
-              "maximum": 100,
+              "maximum": 200,
               "default": 25
             }
           }
@@ -11584,6 +11983,46 @@
                     }
                   },
                   "additionalProperties": true
+                },
+                "example": {
+                  "coverage": "Vulnerabilities currently indexed by cve.now",
+                  "checked": 1,
+                  "affected": [
+                    {
+                      "id": "CVE-2020-28500",
+                      "title": "Regular Expression Denial of Service (ReDoS)",
+                      "severity": {
+                        "cvss": 5.3,
+                        "vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:L/E:P",
+                        "source": "cna"
+                      },
+                      "url": "https://cve.now/CVE-2020-28500",
+                      "package": {
+                        "ecosystem": "npm",
+                        "name": "lodash",
+                        "version": "4.17.20"
+                      },
+                      "rating": "medium",
+                      "kev": false,
+                      "activelyExploited": false,
+                      "publicExploit": false,
+                      "epssReached": false,
+                      "exposure": null,
+                      "cves": [
+                        "CVE-2020-28500"
+                      ],
+                      "advisories": [
+                        "GHSA-29MW-WPGM-HMR9"
+                      ],
+                      "matchedBy": [
+                        "GHSA-29MW-WPGM-HMR9"
+                      ],
+                      "malicious": false,
+                      "fixed": [
+                        "4.17.21"
+                      ]
+                    }
+                  ]
                 }
               }
             }
