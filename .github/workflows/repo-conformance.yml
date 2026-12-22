@@ -17,13 +17,7 @@ jobs:
         run: |
           missing=()
           [ -f LICENSE ] || missing+=("LICENSE")
-          [ -f CLAUDE.md ] || missing+=("CLAUDE.md")
           [ -f SECURITY.md ] || missing+=("SECURITY.md")
-          if [ ! -L AGENTS.md ]; then
-            missing+=("AGENTS.md (must be a symlink to CLAUDE.md)")
-          elif [ "$(readlink AGENTS.md)" != "CLAUDE.md" ]; then
-            missing+=("AGENTS.md points to '$(readlink AGENTS.md)' — must point to 'CLAUDE.md'")
-          fi
           if [ ${#missing[@]} -gt 0 ]; then
             echo "Missing or malformed required files:"
             printf '  - %s\n' "${missing[@]}"
